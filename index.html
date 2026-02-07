@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sudhanshu ❤️ Valentine</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #ffd1dc, #ff9a9e);
+      font-family: "Comic Sans MS", "Trebuchet MS", cursive, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 28px;
+      border-radius: 26px;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.25);
+      max-width: 360px;
+      width: 92%;
+      position: relative;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    h1 {
+      color: #e91e63;
+      margin-bottom: 6px;
+    }
+
+    .date {
+      font-size: 14px;
+      color: #777;
+      margin-bottom: 6px;
+    }
+
+    .memory {
+      font-size: 13px;
+      color: #e91e63;
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+
+    img {
+      width: 220px;
+      border-radius: 18px;
+      margin-bottom: 14px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 100px;
+      margin-top: 10px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    #yesBtn {
+      background: #e91e63;
+      color: white;
+    }
+
+    #noBtn {
+      background: #bbb;
+      color: #333;
+      position: absolute;
+      left: 55%;
+      top: 30px;
+    }
+
+    .taunt {
+      font-size: 14px;
+      color: #e91e63;
+      min-height: 22px;
+      margin-top: 8px;
+    }
+
+    .hearts span {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: rise 6s linear infinite;
+      opacity: 0.85;
+    }
+
+    @keyframes rise {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-120vh); opacity: 0; }
+    }
+
+    .celebrate {
+      animation: pop 0.6s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .countdown {
+      font-size: 13px;
+      color: #444;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <audio id="music" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/10/03/audio_87b5b1e6d5.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card" id="card">
+    <h1 id="question">Sudhanshu, will you be my Valentine? 🥺💖</h1>
+
+    <div class="date">We first met on: <b>11 July 2024</b> 💫</div>
+    <div class="memory" id="memoryLine">And that day changed everything 💞</div>
+
+    <img id="gif" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" />
+
+    <div class="buttons">
+      <button id="yesBtn">Yes ❤️</button>
+      <button id="noBtn">No 💔</button>
+    </div>
+
+    <div class="taunt" id="taunt"></div>
+    <div class="countdown" id="countdown"></div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const gif = document.getElementById("gif");
+  const question = document.getElementById("question");
+  const card = document.getElementById("card");
+  const taunt = document.getElementById("taunt");
+  const music = document.getElementById("music");
+  const countdown = document.getElementById("countdown");
+
+  const taunts = [
+    "Wrong answer, Sudhanshu 😌",
+    "Since 11 July 2024… you know the answer 💘",
+    "No button is just for decoration 😏",
+    "Heart says YES ❤️",
+    "Nice try, but destiny wins 💞"
+  ];
+
+  function moveNoButton() {
+    const rect = card.getBoundingClientRect();
+    const x = Math.random() * (rect.width - noBtn.offsetWidth);
+    const y = Math.random() * (rect.height - noBtn.offsetHeight);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+    noBtn.style.transform = "scale(" + (0.7 + Math.random()*0.7) + ")";
+    taunt.textContent = taunts[Math.floor(Math.random() * taunts.length)];
+  }
+
+  noBtn.addEventListener("mouseenter", moveNoButton);
+  noBtn.addEventListener("touchstart", moveNoButton);
+
+  yesBtn.addEventListener("click", () => {
+    question.textContent = "YAY!! I’m yours, Sudhanshu ❤️🥰";
+    gif.src = "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif";
+    card.classList.add("celebrate");
+    noBtn.style.display = "none";
+    yesBtn.style.display = "none";
+    taunt.textContent = "Best decision since 11 July 2024 💖";
+    countdown.textContent = "";
+    music.play();
+    spawnHearts();
+  });
+
+  function spawnHearts() {
+    const hearts = document.getElementById("hearts");
+    setInterval(() => {
+      const span = document.createElement("span");
+      span.textContent = "💖";
+      span.style.left = Math.random() * 100 + "vw";
+      span.style.animationDuration = (4 + Math.random()*3) + "s";
+      hearts.appendChild(span);
+      setTimeout(() => span.remove(), 7000);
+    }, 300);
+  }
+
+  // Countdown since meeting date
+  const meetDate = new Date("2024-07-11");
+  setInterval(() => {
+    const now = new Date();
+    const diff = now - meetDate;
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    countdown.textContent = "Together since " + days + " days 💕";
+  }, 1000);
+</script>
+
+</body>
+</html>
